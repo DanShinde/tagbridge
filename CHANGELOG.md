@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add pure S7 address parsing and contiguous read planning primitives for a future
+  source driver. This does not connect to a PLC or enable writes.
 - Ship a Grafana dashboard for `/metrics` at `deploy/grafana/tagbridge-dashboard.json` (device
   online, MQTT connected, read/read-error/connect-error rates, published messages, writes, drops),
   with a `${DS_PROMETHEUS}` datasource input and a `device` template variable. The Helm chart can
