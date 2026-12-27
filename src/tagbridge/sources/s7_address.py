@@ -30,6 +30,7 @@ def parse_s7_address(text: str) -> S7Address:
 
     Offsets are zero-based bytes. An unprefixed I/Q/M offset with a bit
     denotes a bit address. Explicit X addresses require a bit.
+    German E/A mnemonics and peripheral PI/PQ addresses are not supported.
     """
     value = text.strip().upper()
     db_match = _DB.fullmatch(value)
@@ -77,6 +78,9 @@ def plan_s7_reads(tags: Iterable[tuple[str, S7Address]], max_bytes: int = 222) -
     """Merge overlapping or adjacent ranges within the same area and DB.
 
     The caller must choose a limit compatible with the negotiated PDU.
+    The default 222 illustrates a 240-byte S7 PDU minus 18 bytes for a
+    single-item read response header, parameters and item header. It is not
+    a negotiated limit; callers must account for their actual response layout.
     No gap bytes are read and no individual tag is split.
     """
     if max_bytes < 1:
